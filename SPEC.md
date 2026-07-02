@@ -4,7 +4,7 @@ Markdown → Slack Block Kit converter library for Bun/Node, written in TypeScri
 
 ## Status
 
-**APPROVED** — user confirmed output shape, parser choice, v1 feature set, and packaging (2026-07-02).
+**IMPLEMENTED** (2026-07-02) — user confirmed output shape, parser choice, v1 feature set, and packaging; v0.1.0 implemented with 118 tests green, coverage ≥96% on converter core, package smoke-tested on Node 22 and Bun 1.2. Remaining human steps in [PUBLISH_INTSTRUCTIONS.md](./PUBLISH_INTSTRUCTIONS.md); success criterion 2 (live Slack rendering spot-check) is listed there as manual QA.
 
 ## Confirmed Decisions
 

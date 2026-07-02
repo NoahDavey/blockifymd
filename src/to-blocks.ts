@@ -65,7 +65,7 @@ export function markdownToRichText(markdown: string, options?: BlockifyOptions):
             elements: [{ type: "link" as const, url: block.image_url, text: block.alt_text }],
           },
         ];
-      case "table":
+      default:
         return [
           {
             type: "rich_text_preformatted" as const,
