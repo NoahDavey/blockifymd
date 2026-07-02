@@ -1,6 +1,7 @@
 import type { Image, List, PhrasingContent, Root, RootContent } from "mdast";
 import { toString as mdastToString } from "mdast-util-to-string";
 import { convertInline, mergeAdjacentText } from "./inline.js";
+import { convertTable } from "./table.js";
 import type {
   Block,
   HeaderBlock,
@@ -124,6 +125,11 @@ function convertNode(node: RootContent, options: ResolvedOptions, emit: Emit): v
     case "thematicBreak": {
       emit.flushRun();
       emit.blocks.push({ type: "divider" });
+      break;
+    }
+    case "table": {
+      emit.flushRun();
+      emit.blocks.push(convertTable(node, options));
       break;
     }
     case "html": {
