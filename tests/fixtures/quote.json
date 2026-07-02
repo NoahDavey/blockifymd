@@ -1,0 +1,36 @@
+[
+  {
+    "type": "rich_text",
+    "elements": [
+      {
+        "type": "rich_text_quote",
+        "elements": [
+          {
+            "type": "text",
+            "text": "A single wise line."
+          }
+        ]
+      },
+      {
+        "type": "rich_text_quote",
+        "elements": [
+          {
+            "type": "text",
+            "text": "First quoted paragraph with "
+          },
+          {
+            "type": "text",
+            "text": "style",
+            "style": {
+              "bold": true
+            }
+          },
+          {
+            "type": "text",
+            "text": ".\nSecond quoted paragraph."
+          }
+        ]
+      }
+    ]
+  }
+]

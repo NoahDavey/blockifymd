@@ -1,0 +1,51 @@
+[
+  {
+    "type": "rich_text",
+    "elements": [
+      {
+        "type": "rich_text_section",
+        "elements": [
+          {
+            "type": "text",
+            "text": "Visit "
+          },
+          {
+            "type": "link",
+            "url": "https://docs.slack.dev",
+            "text": "Slack API docs"
+          },
+          {
+            "type": "text",
+            "text": " or "
+          },
+          {
+            "type": "link",
+            "url": "https://slack.com",
+            "text": "https://slack.com"
+          },
+          {
+            "type": "text",
+            "text": " directly.\n\nA "
+          },
+          {
+            "type": "link",
+            "url": "https://example.com",
+            "text": "bold",
+            "style": {
+              "bold": true
+            }
+          },
+          {
+            "type": "link",
+            "url": "https://example.com",
+            "text": " and plain"
+          },
+          {
+            "type": "text",
+            "text": " mixed link."
+          }
+        ]
+      }
+    ]
+  }
+]

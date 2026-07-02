@@ -1,0 +1,33 @@
+[
+  {
+    "type": "rich_text",
+    "elements": [
+      {
+        "type": "rich_text_section",
+        "elements": [
+          {
+            "type": "text",
+            "text": "Above the line."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "divider"
+  },
+  {
+    "type": "rich_text",
+    "elements": [
+      {
+        "type": "rich_text_section",
+        "elements": [
+          {
+            "type": "text",
+            "text": "Below the line."
+          }
+        ]
+      }
+    ]
+  }
+]

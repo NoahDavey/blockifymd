@@ -1,1 +1,31 @@
-export {};
+export { BlockLimitError, MAX_BLOCKS_PER_MESSAGE, splitBlocks } from "./limits.js";
+export { DEFAULT_OPTIONS } from "./options.js";
+export { markdownToBlocks, markdownToMessages, markdownToRichText } from "./to-blocks.js";
+export type {
+  Block,
+  BlockifyOptions,
+  BroadcastElement,
+  ChannelElement,
+  DividerBlock,
+  EmojiElement,
+  HeaderBlock,
+  ImageBlock,
+  LinkElement,
+  PlainTextObject,
+  RichTextBlock,
+  RichTextElement,
+  RichTextList,
+  RichTextPreformatted,
+  RichTextQuote,
+  RichTextSection,
+  RichTextSubElement,
+  TableBlock,
+  TableCell,
+  TableColumnSettings,
+  TableRawTextCell,
+  TableRichTextCell,
+  TextElement,
+  TextStyle,
+  UserElement,
+  UsergroupElement,
+} from "./types.js";

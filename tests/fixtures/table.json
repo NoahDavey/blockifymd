@@ -1,0 +1,89 @@
+[
+  {
+    "type": "table",
+    "rows": [
+      [
+        {
+          "type": "raw_text",
+          "text": "Name"
+        },
+        {
+          "type": "raw_text",
+          "text": "Score"
+        },
+        {
+          "type": "raw_text",
+          "text": "Notes"
+        }
+      ],
+      [
+        {
+          "type": "raw_text",
+          "text": "Ada"
+        },
+        {
+          "type": "raw_text",
+          "text": "100"
+        },
+        {
+          "type": "rich_text",
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "perfect",
+                  "style": {
+                    "bold": true
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": " run"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "type": "raw_text",
+          "text": "Bob"
+        },
+        {
+          "type": "raw_text",
+          "text": "62"
+        },
+        {
+          "type": "rich_text",
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "text",
+                  "text": "see "
+                },
+                {
+                  "type": "user",
+                  "user_id": "U012ABCDEF"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    ],
+    "column_settings": [
+      {},
+      {
+        "align": "right"
+      },
+      {
+        "align": "center"
+      }
+    ]
+  }
+]

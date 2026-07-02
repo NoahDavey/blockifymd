@@ -1,0 +1,26 @@
+[
+  {
+    "type": "rich_text",
+    "elements": [
+      {
+        "type": "rich_text_preformatted",
+        "elements": [
+          {
+            "type": "text",
+            "text": "const x: number = 1;"
+          }
+        ],
+        "language": "typescript"
+      },
+      {
+        "type": "rich_text_preformatted",
+        "elements": [
+          {
+            "type": "text",
+            "text": "no language here"
+          }
+        ]
+      }
+    ]
+  }
+]

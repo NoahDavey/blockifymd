@@ -1,0 +1,98 @@
+[
+  {
+    "type": "rich_text",
+    "elements": [
+      {
+        "type": "rich_text_section",
+        "elements": [
+          {
+            "type": "text",
+            "text": "Plain text with "
+          },
+          {
+            "type": "text",
+            "text": "bold",
+            "style": {
+              "bold": true
+            }
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "text",
+            "text": "italic",
+            "style": {
+              "italic": true
+            }
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "text",
+            "text": "strike",
+            "style": {
+              "strike": true
+            }
+          },
+          {
+            "type": "text",
+            "text": ", and "
+          },
+          {
+            "type": "text",
+            "text": "code",
+            "style": {
+              "code": true
+            }
+          },
+          {
+            "type": "text",
+            "text": ".\n\nNested "
+          },
+          {
+            "type": "text",
+            "text": "bold with ",
+            "style": {
+              "bold": true
+            }
+          },
+          {
+            "type": "text",
+            "text": "italic",
+            "style": {
+              "bold": true,
+              "italic": true
+            }
+          },
+          {
+            "type": "text",
+            "text": " inside",
+            "style": {
+              "bold": true
+            }
+          },
+          {
+            "type": "text",
+            "text": " and a "
+          },
+          {
+            "type": "text",
+            "text": "bold code",
+            "style": {
+              "bold": true,
+              "code": true
+            }
+          },
+          {
+            "type": "text",
+            "text": " span.\n\nSecond paragraph after a blank line."
+          }
+        ]
+      }
+    ]
+  }
+]

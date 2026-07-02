@@ -1,0 +1,40 @@
+[
+  {
+    "type": "image",
+    "image_url": "https://example.com/chart.png",
+    "alt_text": "release chart"
+  },
+  {
+    "type": "rich_text",
+    "elements": [
+      {
+        "type": "rich_text_section",
+        "elements": [
+          {
+            "type": "text",
+            "text": "Inline "
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "image",
+    "image_url": "https://example.com/icon.png",
+    "alt_text": "icon"
+  },
+  {
+    "type": "rich_text",
+    "elements": [
+      {
+        "type": "rich_text_section",
+        "elements": [
+          {
+            "type": "text",
+            "text": " in text."
+          }
+        ]
+      }
+    ]
+  }
+]

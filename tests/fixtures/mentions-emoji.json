@@ -1,0 +1,60 @@
+[
+  {
+    "type": "rich_text",
+    "elements": [
+      {
+        "type": "rich_text_section",
+        "elements": [
+          {
+            "type": "text",
+            "text": "Deploy done "
+          },
+          {
+            "type": "emoji",
+            "name": "rocket"
+          },
+          {
+            "type": "text",
+            "text": " — thanks "
+          },
+          {
+            "type": "user",
+            "user_id": "U012ABCDEF"
+          },
+          {
+            "type": "text",
+            "text": " and the team in "
+          },
+          {
+            "type": "channel",
+            "channel_id": "C012ABCDEF"
+          },
+          {
+            "type": "text",
+            "text": ".\n\n"
+          },
+          {
+            "type": "broadcast",
+            "range": "here"
+          },
+          {
+            "type": "text",
+            "text": " please review. cc "
+          },
+          {
+            "type": "usergroup",
+            "usergroup_id": "S012ABCDEF"
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "emoji",
+            "name": "eyes"
+          }
+        ]
+      }
+    ]
+  }
+]

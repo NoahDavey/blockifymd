@@ -1,0 +1,50 @@
+[
+  {
+    "type": "header",
+    "text": {
+      "type": "plain_text",
+      "text": "Release 1.2"
+    },
+    "level": 1
+  },
+  {
+    "type": "header",
+    "text": {
+      "type": "plain_text",
+      "text": "What changed"
+    },
+    "level": 2
+  },
+  {
+    "type": "header",
+    "text": {
+      "type": "plain_text",
+      "text": "Details"
+    },
+    "level": 3
+  },
+  {
+    "type": "header",
+    "text": {
+      "type": "plain_text",
+      "text": "Minor notes"
+    },
+    "level": 4
+  },
+  {
+    "type": "header",
+    "text": {
+      "type": "plain_text",
+      "text": "Footnotes"
+    },
+    "level": 4
+  },
+  {
+    "type": "header",
+    "text": {
+      "type": "plain_text",
+      "text": "Fine print"
+    },
+    "level": 4
+  }
+]

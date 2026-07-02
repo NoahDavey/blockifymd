@@ -1,0 +1,3 @@
+- [ ] write the spec
+- [x] approve the spec
+- [ ] ship it
