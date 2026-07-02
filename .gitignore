@@ -3,3 +3,9 @@ dist/
 *.tgz
 .DS_Store
 coverage/
+__pycache__/
+.venv/
+*.egg-info/
+python/dist/
+.pytest_cache/
+.ruff_cache/

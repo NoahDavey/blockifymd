@@ -1,0 +1,48 @@
+[project]
+name = "blockifymd"
+version = "0.1.0"
+description = "Convert GitHub-Flavored Markdown into Slack Block Kit blocks (rich text, headers, tables, dividers, and more)."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Noah Davey" }]
+requires-python = ">=3.9"
+dependencies = [
+    "markdown-it-py[linkify]>=3.0",
+    "mdit-py-plugins>=0.4",
+]
+keywords = ["slack", "block-kit", "markdown", "rich-text", "converter", "mrkdwn", "blocks"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Communications :: Chat",
+    "Topic :: Text Processing :: Markup :: Markdown",
+]
+
+[project.urls]
+Homepage = "https://github.com/NoahDavey/blockifymd"
+Repository = "https://github.com/NoahDavey/blockifymd"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/blockifymd"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.8",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
