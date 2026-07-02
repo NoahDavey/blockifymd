@@ -6,6 +6,8 @@ Markdown → Slack Block Kit converter library for Bun/Node, written in TypeScri
 
 **IMPLEMENTED** (2026-07-02) — user confirmed output shape, parser choice, v1 feature set, and packaging; v0.1.0 implemented with 118 tests green, coverage ≥96% on converter core, package smoke-tested on Node 22 and Bun 1.2. Remaining human steps in [PUBLISH_INSTRUCTIONS.md](./PUBLISH_INSTRUCTIONS.md); success criterion 2 (live Slack rendering spot-check) is listed there as manual QA.
 
+**Python port added** (2026-07-02, user-confirmed scope): native Python implementation in `python/` on markdown-it-py, same monorepo. Same API surface with snake_case names; 89 pytest tests. Cross-language parity is enforced two ways: both suites run the shared `tests/fixtures/` corpus, and a differential test replays 100 seeded random documents through both implementations requiring byte-identical JSON (`scripts/differential-corpus.ts` + `python/tests/test_differential.py`). Parity note: markdown-it-py's linkify runs with `fuzzy_link` disabled to match remark-gfm autolink behavior.
+
 ## Confirmed Decisions
 
 1. Primary API returns a **Block Kit blocks array** (`Block[]`), ready to pass to `chat.postMessage`. A secondary `markdownToRichText()` export is included since it falls out of the same walker.

@@ -4,7 +4,9 @@ Convert GitHub-Flavored Markdown into [Slack Block Kit](https://docs.slack.dev/r
 
 Built on the [March 2026 Block Kit rich text expansion](https://docs.slack.dev/changelog/2026/03/06/block-kit-rich-text/): syntax-highlighted code blocks, table blocks, and variable-sized headers.
 
-- **ESM only**, works on Node ≥18 and Bun ≥1.0
+Available for **TypeScript/JavaScript** (this directory) and **Python** ([`python/`](./python/)). Both implementations produce byte-identical JSON, enforced by a shared fixture corpus and a differential test.
+
+- **ESM only**, works on Node ≥18 and Bun ≥1.0 (Python ≥3.9 for the Python package)
 - Pure and synchronous — no Slack client, no network, just JSON in/out
 - Valid Markdown **never throws**; unsupported constructs degrade to readable text
 
@@ -76,6 +78,19 @@ markdownToRichText(markdown, options?) // → RichTextBlock  (everything folded 
 - **Header text ≤150 chars** — truncated with `…`
 - **Tables ≤100 rows / ≤20 columns / ≤10k chars** — rows/columns dropped, oversized tables degrade to preformatted text
 
+## Python
+
+```sh
+pip install blockifymd
+```
+
+```python
+from blockifymd import markdown_to_blocks
+blocks = markdown_to_blocks("# Hello **world**")
+```
+
+Same API surface with snake_case names (`markdown_to_blocks`, `markdown_to_messages`, `markdown_to_rich_text`; options `images`, `block_limit`, `mentions`, `emoji` as keyword arguments). See [python/README.md](./python/README.md).
+
 ## Development
 
 ```sh
@@ -85,7 +100,12 @@ bun run typecheck     # tsc --noEmit
 bun run lint          # biome
 bun run build         # dist/ (js + d.ts)
 bun scripts/generate-fixtures.ts   # regenerate fixture baselines (review the diff!)
+
+cd python && uv sync && uv run pytest   # Python port; includes shared-fixture
+                                        # conformance + 100-doc differential vs TS
 ```
+
+The fixture baselines in `tests/fixtures/` are the cross-language contract: both implementations must convert every `.md` to exactly its `.json`. If you change conversion behavior, regenerate baselines with the TS script, review the diff, and make the Python suite pass again.
 
 See [SPEC.md](./SPEC.md) for the full specification.
 

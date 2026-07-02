@@ -1,7 +1,12 @@
-# Publishing blockifymd to npm
+# Publishing blockifymd
 
 Everything below is what's left for a human to do — the code, tests, build
-config, and package metadata are ready. Total time: ~5 minutes.
+config, and package metadata are ready. Two registries: npm (TypeScript) and
+PyPI (Python). ~5 minutes each.
+
+---
+
+# Part 1: npm (TypeScript package)
 
 ## Pre-flight (already done, for reference)
 
@@ -82,9 +87,68 @@ Note: table blocks and header `level` are from the March 2026 Block Kit
 update — verify your workspace has them rolled out; Block Kit Builder may lag
 behind the API.
 
-## Releasing future versions
+---
 
-1. Make changes, keep tests green
-2. Bump: `npm version patch` (or `minor` / `major`) — creates the git tag
-3. `npm publish`
-4. `git push --follow-tags`
+# Part 2: PyPI (Python package)
+
+The Python port lives in `python/` and publishes as `blockifymd` on PyPI.
+
+## Pre-flight (already done, for reference)
+
+- ✅ `python/pyproject.toml` has full metadata; wheel + sdist build cleanly via `uv build`
+- ✅ 89 tests green including shared-fixture conformance and a 100-document differential test against the TS implementation
+- ✅ Wheel smoke-tested in a clean venv
+
+## Steps
+
+### 1. Check the name is still free
+
+```sh
+pip index versions blockifymd || echo "name free"
+```
+
+(Unverified on PyPI as of 2026-07-02 — npm was checked, PyPI wasn't.)
+
+### 2. Get a PyPI API token
+
+Create an account at pypi.org if needed, then Account Settings → API tokens →
+"Add API token". Scope it to the project after first upload.
+
+### 3. Final gate + build
+
+```sh
+cd python
+uv run ruff check . && uv run pytest && uv build
+```
+
+Note: the differential test requires `bun` on PATH; it auto-skips elsewhere,
+so run it on this machine (where bun exists) for the full guarantee.
+
+### 4. Upload
+
+```sh
+uv publish --token pypi-XXXX
+```
+
+(or `twine upload dist/*` if you prefer twine)
+
+### 5. Verify
+
+```sh
+mkdir /tmp/blockify-py-check && cd /tmp/blockify-py-check
+uv venv && uv pip install blockifymd
+uv run python -c "from blockifymd import markdown_to_blocks; print(markdown_to_blocks('# hi **there**'))"
+```
+
+---
+
+# Releasing future versions (both packages)
+
+Keep versions in lockstep — same converter behavior, same version number in
+`package.json` and `python/pyproject.toml`:
+
+1. Make changes in TS first; if behavior changed, regenerate fixtures (`bun scripts/generate-fixtures.ts`) and review the diff
+2. Make the Python suite pass again (`cd python && uv run pytest`)
+3. Bump both version fields, `npm version` creates the git tag
+4. `npm publish` and `cd python && uv build && uv publish`
+5. `git push --follow-tags`
