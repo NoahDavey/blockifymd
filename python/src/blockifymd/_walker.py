@@ -75,7 +75,8 @@ def _convert_node(node, options, blocks, flush_run, push_sub, push_paragraph) ->
     elif kind in ("fence", "code_block"):
         element: dict = {
             "type": "rich_text_preformatted",
-            "elements": [{"type": "text", "text": node.content.removesuffix("\n")}],
+            # Slack rejects empty text elements; keep a space for empty fences.
+            "elements": [{"type": "text", "text": node.content.removesuffix("\n") or " "}],
         }
         language = (node.info or "").strip().split(" ")[0] if kind == "fence" else ""
         if language:
@@ -120,7 +121,8 @@ def header_block(text: str, depth: int) -> dict:
     level = min(max(depth, 1), 4)
     if len(text) > HEADER_MAX_CHARS:
         text = text[: HEADER_MAX_CHARS - 1] + "…"
-    return {"type": "header", "text": {"type": "plain_text", "text": text}, "level": level}
+    # Slack requires plain_text to be at least 1 character.
+    return {"type": "header", "text": {"type": "plain_text", "text": text or " "}, "level": level}
 
 
 def _image_block(node: SyntaxTreeNode) -> dict:

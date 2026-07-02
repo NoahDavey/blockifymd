@@ -79,12 +79,12 @@ describe("tables", () => {
     ]);
   });
 
-  test("empty cell becomes empty raw_text", () => {
+  test("empty cell becomes a single-space raw_text (Slack min length 1)", () => {
     const [block] = convert("| a | b |\n| --- | --- |\n| 1 | |");
     if (block?.type !== "table") throw new Error("expected table");
     expect(block.rows[1]).toEqual([
       { type: "raw_text", text: "1" },
-      { type: "raw_text", text: "" },
+      { type: "raw_text", text: " " },
     ]);
   });
 

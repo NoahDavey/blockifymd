@@ -58,11 +58,13 @@ def _column_alignment(tr_nodes: list[SyntaxTreeNode]) -> list:
 def _convert_cell(cell: SyntaxTreeNode, options: ResolvedOptions) -> dict:
     inline = next((child for child in cell.children if child.type == "inline"), None)
     elements = convert_inline(inline.children, options) if inline else []
+    # Slack requires raw_text to be at least 1 character; a single space is the
+    # closest valid representation of an empty cell.
     if not elements:
-        return {"type": "raw_text", "text": ""}
+        return {"type": "raw_text", "text": " "}
     only = elements[0]
     if len(elements) == 1 and only["type"] == "text" and "style" not in only:
-        return {"type": "raw_text", "text": only["text"]}
+        return {"type": "raw_text", "text": only["text"] or " "}
     return {
         "type": "rich_text",
         "elements": [{"type": "rich_text_section", "elements": elements}],

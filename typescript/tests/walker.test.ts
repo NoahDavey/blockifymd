@@ -88,6 +88,12 @@ describe("headings", () => {
     expect(block.text.text.endsWith("…")).toBe(true);
   });
 
+  test("empty heading gets a single space (Slack plain_text min length 1)", () => {
+    expect(convert("#")).toEqual([
+      { type: "header", text: { type: "plain_text", text: " " }, level: 1 },
+    ]);
+  });
+
   test("heading interrupts rich text run", () => {
     const blocks = convert("before\n\n# Title\n\nafter");
     expect(blocks.map((block) => block.type)).toEqual(["rich_text", "header", "rich_text"]);
@@ -116,6 +122,15 @@ describe("code blocks", () => {
     expect(block.elements[0]).toEqual({
       type: "rich_text_preformatted",
       elements: [{ type: "text", text: "plain" }],
+    });
+  });
+
+  test("empty fence gets a single space (Slack rejects empty text elements)", () => {
+    const [block] = convert("```\n```");
+    if (block?.type !== "rich_text") throw new Error("expected rich_text");
+    expect(block.elements[0]).toEqual({
+      type: "rich_text_preformatted",
+      elements: [{ type: "text", text: " " }],
     });
   });
 

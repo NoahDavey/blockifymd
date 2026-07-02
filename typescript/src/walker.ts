@@ -98,7 +98,8 @@ function convertNode(node: RootContent, options: ResolvedOptions, emit: Emit): v
     case "code": {
       const element: RichTextPreformatted = {
         type: "rich_text_preformatted",
-        elements: [{ type: "text", text: node.value }],
+        // Slack rejects empty text elements; keep a space for empty fences.
+        elements: [{ type: "text", text: node.value || " " }],
       };
       if (node.lang) element.language = node.lang;
       emit.pushSub(element);
@@ -155,7 +156,8 @@ export function headerBlock(text: string, depth: number): HeaderBlock {
   const chars = Array.from(text);
   const truncated =
     chars.length > HEADER_MAX_CHARS ? `${chars.slice(0, HEADER_MAX_CHARS - 1).join("")}…` : text;
-  return { type: "header", text: { type: "plain_text", text: truncated }, level };
+  // Slack requires plain_text to be at least 1 character.
+  return { type: "header", text: { type: "plain_text", text: truncated || " " }, level };
 }
 
 function imageBlock(node: Image): ImageBlock {

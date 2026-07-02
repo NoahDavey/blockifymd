@@ -39,10 +39,12 @@ export function convertTable(table: Table, options: ResolvedOptions): Block {
 
 function convertCell(cell: MdastTableCell, options: ResolvedOptions): TableCell {
   const elements = convertInline(cell.children, options);
-  if (elements.length === 0) return { type: "raw_text", text: "" };
+  // Slack requires raw_text to be at least 1 character; a single space is the
+  // closest valid representation of an empty cell.
+  if (elements.length === 0) return { type: "raw_text", text: " " };
   const [only] = elements;
   if (elements.length === 1 && only?.type === "text" && only.style === undefined) {
-    return { type: "raw_text", text: only.text };
+    return { type: "raw_text", text: only.text || " " };
   }
   return {
     type: "rich_text",

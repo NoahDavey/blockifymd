@@ -46,6 +46,15 @@ class TestHeadings:
         assert len(block["text"]["text"]) == 150
         assert block["text"]["text"].endswith("…")
 
+    def test_empty_heading_gets_space(self):
+        # Slack's plain_text requires >=1 char.
+        [block] = markdown_to_blocks("#")
+        assert block == {
+            "type": "header",
+            "text": {"type": "plain_text", "text": " "},
+            "level": 1,
+        }
+
     def test_interrupts_run(self):
         blocks = markdown_to_blocks("before\n\n# Title\n\nafter")
         assert [b["type"] for b in blocks] == ["rich_text", "header", "rich_text"]
@@ -72,6 +81,11 @@ class TestCode:
         assert block["elements"][0]["elements"] == [
             {"type": "text", "text": ":rocket: <@U012ABCDEF>"}
         ]
+
+    def test_empty_fence_gets_space(self):
+        # Slack rejects empty text elements.
+        [block] = markdown_to_blocks("```\n```")
+        assert block["elements"][0]["elements"] == [{"type": "text", "text": " "}]
 
 
 class TestQuotesAndLists:
@@ -112,11 +126,12 @@ class TestImages:
 
 
 class TestTables:
-    def test_empty_cell(self):
+    def test_empty_cell_gets_space(self):
+        # Slack's raw_text requires >=1 char; empty cells become a single space.
         [block] = markdown_to_blocks("| a | b |\n| --- | --- |\n| 1 | |")
         assert block["rows"][1] == [
             {"type": "raw_text", "text": "1"},
-            {"type": "raw_text", "text": ""},
+            {"type": "raw_text", "text": " "},
         ]
 
     def test_row_cap(self):
