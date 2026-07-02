@@ -46,7 +46,8 @@ function walk(
         walk(node.children, style, node.url, out, options);
         break;
       case "image":
-        pushLink(node.url, node.alt || node.url, style, out);
+        // Inside a link (badge pattern), keep the outer destination.
+        pushLink(linkUrl ?? node.url, node.alt || node.url, style, out);
         break;
       case "break":
         emitText("\n", style, linkUrl, out, options);
@@ -153,7 +154,7 @@ function sameStyle(a: TextStyle | undefined, b: TextStyle | undefined): boolean 
   );
 }
 
-function mergeAdjacentText(elements: RichTextElement[]): RichTextElement[] {
+export function mergeAdjacentText(elements: RichTextElement[]): RichTextElement[] {
   const merged: RichTextElement[] = [];
   for (const element of elements) {
     const previous = merged[merged.length - 1];
