@@ -5,7 +5,7 @@ description = "Convert GitHub-Flavored Markdown into Slack Block Kit blocks (ric
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Noah Davey" }]
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 dependencies = [
     "markdown-it-py[linkify]>=3.0",
     "mdit-py-plugins>=0.4",
@@ -24,6 +24,15 @@ classifiers = [
 Homepage = "https://github.com/NoahDavey/blockifymd"
 Repository = "https://github.com/NoahDavey/blockifymd"
 
+[project.optional-dependencies]
+mcp = [
+    "mcp>=1.2",
+    "slack-sdk>=3.27",
+]
+
+[project.scripts]
+blockifymd-mcp = "blockifymd.mcp_server:main"
+
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
@@ -33,8 +42,10 @@ packages = ["src/blockifymd"]
 
 [dependency-groups]
 dev = [
+    "mcp>=1.2",
     "pytest>=8",
     "ruff>=0.8",
+    "slack-sdk>=3.27",
 ]
 
 [tool.pytest.ini_options]
@@ -42,7 +53,7 @@ testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 100
-target-version = "py39"
+target-version = "py310"
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]

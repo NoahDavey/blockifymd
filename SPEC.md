@@ -10,6 +10,8 @@ Markdown → Slack Block Kit converter library for Bun/Node, written in TypeScri
 
 **Restructured** (2026-07-02): TS implementation moved from repo root into `typescript/`, mirroring `python/`; shared fixtures promoted to repo-root `fixtures/`. Paths in the Project Structure section below are relative to `typescript/`.
 
+**MCP server added** (2026-07-02, user-confirmed scope): `blockifymd-mcp`, a thin MCP server shipped as the `[mcp]` extra of the Python package (`blockifymd.mcp_server`, console script `blockifymd-mcp`). Tools: `send_markdown_message` (markdown → blocks → `chat.postMessage` with text fallback, >50-block input auto-split and threaded) and `preview_markdown` (blocks + Block Kit Builder URL, no send). Rationale: hosted Slack MCP connectors accept markdown text only with no `blocks` parameter, so agents constrained to MCP couldn't use blockifymd output; this wrapper puts markdown at the tool boundary instead of Block Kit JSON. Note: the MCP SDK requires Python ≥3.10, so the package's `requires-python` was bumped from 3.9 to 3.10 (3.9 is EOL).
+
 ## Confirmed Decisions
 
 1. Primary API returns a **Block Kit blocks array** (`Block[]`), ready to pass to `chat.postMessage`. A secondary `markdownToRichText()` export is included since it falls out of the same walker.

@@ -11,6 +11,8 @@ Two implementations, one behavior:
 
 Both produce **byte-identical JSON**, enforced by the shared [`fixtures/`](./fixtures/) corpus (both test suites must match every baseline exactly) and a 100-document differential test that replays TS output against the Python port.
 
+Also ships **`blockifymd-mcp`** (`pip install 'blockifymd[mcp]'`) — a thin MCP server exposing `send_markdown_message` / `preview_markdown`, so any MCP-capable agent can post rich Slack messages by writing plain Markdown. See [python/README.md](./python/README.md#mcp-server-blockifymd-mcp).
+
 ## Repo layout
 
 ```

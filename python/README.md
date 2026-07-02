@@ -55,6 +55,29 @@ markdown_to_rich_text(markdown, **options) # -> dict              (everything fo
 
 See the [repository README](https://github.com/NoahDavey/blockifymd#what-maps-to-what) for the full Markdown → Block Kit mapping table and limit handling.
 
+## MCP server (`blockifymd-mcp`)
+
+A thin [Model Context Protocol](https://modelcontextprotocol.io) server so any MCP-capable agent (Claude Code, Cursor, custom agents) can send richly formatted Slack messages by writing plain Markdown — no Block Kit JSON at the tool boundary.
+
+```sh
+pip install 'blockifymd[mcp]'   # Python >=3.10
+export SLACK_BOT_TOKEN=xoxb-…   # needs chat:write scope
+blockifymd-mcp                  # stdio transport
+```
+
+Claude Code registration:
+
+```sh
+claude mcp add blockifymd -e SLACK_BOT_TOKEN=xoxb-… -- blockifymd-mcp
+```
+
+Tools:
+
+- **`send_markdown_message(channel, markdown, thread_ts?)`** — converts and posts with a plain-text notification fallback. Input over 50 blocks is split into multiple messages, continuations threaded under the first. Returns message timestamps + permalink.
+- **`preview_markdown(markdown)`** — converts without sending; returns the blocks and a Block Kit Builder URL to eyeball rendering.
+
+Slack errors surface as explicit tool errors (with how many chunks were posted before failure) — no silent degradation.
+
 ## Development
 
 ```sh
