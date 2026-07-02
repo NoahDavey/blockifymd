@@ -21,7 +21,7 @@ def corpus(tmp_path_factory):
     outfile = tmp_path_factory.mktemp("differential") / "corpus.json"
     subprocess.run(
         ["bun", "scripts/differential-corpus.ts", "100", str(outfile)],
-        cwd=REPO_ROOT,
+        cwd=REPO_ROOT / "typescript",
         capture_output=True,
         text=True,
         check=True,

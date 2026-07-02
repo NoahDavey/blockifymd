@@ -1,6 +1,7 @@
 """Cross-language conformance: the Python port must produce byte-identical
-JSON to the TypeScript implementation for every shared fixture in
-../../tests/fixtures. Regenerate baselines with `bun scripts/generate-fixtures.ts`."""
+JSON to the TypeScript implementation for every shared fixture in the repo
+root fixtures/ directory. Regenerate baselines with
+`cd typescript && bun scripts/generate-fixtures.ts`."""
 
 import json
 from pathlib import Path
@@ -9,7 +10,7 @@ import pytest
 
 from blockifymd import markdown_to_blocks
 
-FIXTURES_DIR = Path(__file__).resolve().parents[2] / "tests" / "fixtures"
+FIXTURES_DIR = Path(__file__).resolve().parents[2] / "fixtures"
 NAMES = sorted(path.stem for path in FIXTURES_DIR.glob("*.md"))
 
 

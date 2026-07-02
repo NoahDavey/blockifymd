@@ -1,15 +1,15 @@
 /**
- * Regenerate tests/fixtures/*.json from their .md counterparts.
+ * Regenerate the shared fixtures/*.json baselines from their .md counterparts.
  *
  * Run with: bun scripts/generate-fixtures.ts
- * Review the diff before committing — the .json files are the acceptance
- * baseline, not a throwaway snapshot.
+ * Review the diff before committing — the .json files are the cross-language
+ * acceptance baseline (TS and Python both), not a throwaway snapshot.
  */
 import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { markdownToBlocks } from "../src/index.js";
 
-const fixturesDir = join(import.meta.dir, "..", "tests", "fixtures");
+const fixturesDir = join(import.meta.dir, "..", "..", "fixtures");
 const entries = (await readdir(fixturesDir)).filter((name) => name.endsWith(".md")).sort();
 
 for (const entry of entries) {

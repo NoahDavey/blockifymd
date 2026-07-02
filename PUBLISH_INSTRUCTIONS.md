@@ -39,7 +39,10 @@ Requires an npmjs.com account. If your account has 2FA set to
 
 ### 3. Dry-run the publish
 
+From the `typescript/` directory:
+
 ```sh
+cd typescript
 npm publish --dry-run
 ```
 
@@ -50,7 +53,7 @@ and `package.json`. If `dist/` is missing, run `bun run build` first
 ### 4. Publish
 
 ```sh
-npm publish
+npm publish   # still in typescript/
 ```
 
 `prepublishOnly` will run lint, typecheck, the 118-test suite, and the build.
@@ -145,10 +148,10 @@ uv run python -c "from blockifymd import markdown_to_blocks; print(markdown_to_b
 # Releasing future versions (both packages)
 
 Keep versions in lockstep — same converter behavior, same version number in
-`package.json` and `python/pyproject.toml`:
+`typescript/package.json` and `python/pyproject.toml`:
 
-1. Make changes in TS first; if behavior changed, regenerate fixtures (`bun scripts/generate-fixtures.ts`) and review the diff
+1. Make changes in TS first; if behavior changed, regenerate fixtures (`cd typescript && bun scripts/generate-fixtures.ts`) and review the diff
 2. Make the Python suite pass again (`cd python && uv run pytest`)
-3. Bump both version fields, `npm version` creates the git tag
-4. `npm publish` and `cd python && uv build && uv publish`
+3. Bump both version fields; `npm version` (in `typescript/`) creates the git tag
+4. `cd typescript && npm publish`, then `cd python && uv build && uv publish`
 5. `git push --follow-tags`
